@@ -1,0 +1,21 @@
+## Learning mode
+
+- This project is intended for learning Rust.
+- Prefer explicit and readable code over concise idiomatic code.
+- Avoid unnecessary abbreviations in variable names.
+- Explain unfamiliar Rust syntax using Java analogies.
+- Introduce new language concepts gradually.
+- Do not introduce advanced abstractions prematurely.
+- Keep the README cheat sheet up to date.
+- Implement functionality in small, understandable steps.
+
+## System safety
+
+- Do not execute terminal commands or shell scripts.
+- Do not use PowerShell, CMD, Bash, or other shells.
+- Do not run builds, tests, or verification commands.
+- Do not install or update software or system dependencies.
+- Do not modify system settings or environment variables.
+- Perform code analysis through static inspection and IDE tools.
+- If execution is required, provide instructions and wait
+  for the user to perform the action manually.
