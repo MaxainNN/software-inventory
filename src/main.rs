@@ -26,6 +26,14 @@ fn main() {
         300
     );
 
+    let application_third = Application::new(
+        3,
+        String::from("Spotify"),
+        String::from("1.0"),
+        String::from("Player"),
+        400
+    );
+
     //println!("First app ID: {}", application_first.id);
     //println!("First app Name: {}", application_first.name);
     //println!("First app Version: {}", application_first.version);
@@ -38,6 +46,7 @@ fn main() {
     let mut inventory = Inventory::new();
     inventory.add(application_first);
     inventory.add(application_second);
+    inventory.add(application_third);
 
     let applications = inventory.get_applications();
 
