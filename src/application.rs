@@ -7,6 +7,13 @@ pub struct Application {
     pub size_mb: u64,
 }
 
+pub struct ApplicationUpdate {
+    pub name: Option<String>,
+    pub version: Option<String>,
+    pub category: Option<String>,
+    pub size_mb: Option<u64>,
+}
+
 impl Application {
     pub fn new(id: u64, name: String, version: String, category: String, size_mb: u64) -> Self {
         Self {

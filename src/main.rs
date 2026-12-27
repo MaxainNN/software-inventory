@@ -4,6 +4,8 @@ mod inventory;
 use application::Application;
 use inventory::Inventory;
 
+use crate::application::ApplicationUpdate;
+
 //#[allow(dead_code)]
 fn main() {
     // Sep name ref
@@ -67,6 +69,35 @@ fn main() {
         None => {
             println!("Application not found");
         }
+    }
+
+    // example of usage with mutable method
+    // We got by id struct and change some params
+    match inventory.find_by_id_mut(1) {
+        Some(application) => {
+            application.version = String::from("130.0");
+            println!("Version field has been changed to {}.",
+                     application.version)
+        }
+        None => {
+            println!("Not found!");
+        }
+    }
+
+    // Update logic
+    let update_template = ApplicationUpdate {
+        name: None,
+        version: Some(String::from("135.0")),
+        category: None,
+        size_mb: Some(350),
+    };
+
+    let updated = inventory.update(1, update_template);
+
+    if updated {
+        println!("Application updated");
+    } else {
+        println!("Application not found");
     }
 
     println!("\nProgram executed");

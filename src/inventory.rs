@@ -1,4 +1,5 @@
 use crate::application::Application;
+use crate::application::ApplicationUpdate;
 
 pub struct Inventory {
     applications: Vec<Application>,
@@ -27,5 +28,44 @@ impl Inventory {
         }
 
         return None;
+    }
+
+    pub fn find_by_id_mut(&mut self, id: u64) -> Option<&mut Application> {
+        for application in &mut self.applications {
+            if application.id == id {
+                return Some(application);
+            }
+        }
+
+        return None;
+    }
+
+    // Update fields
+    pub fn update(&mut self, id:u64, update: ApplicationUpdate) -> bool {
+        match self.find_by_id_mut(id) {
+            Some(application) => {
+                if let Some(name) = update.name {
+                    application.name = name;
+                }
+
+                if let Some(version) = update.version {
+                    application.version = version;
+                }
+
+                if let Some(category) = update.category {
+                    application.category = category;
+                }
+
+                if let Some(size_mb) = update.size_mb {
+                    application.size_mb = size_mb;
+                }
+
+                return true;
+            }
+
+            None => {
+                return false;
+            }
+        }
     }
 }
