@@ -17,13 +17,13 @@ impl Inventory {
     }
 
     pub fn get_applications(&self) -> &[Application] {
-        &self.applications.as_slice()
+        self.applications.as_slice()
     }
 
     pub fn find_by_id(&self, id: u64) -> Option<&Application> {
         for application in &self.applications {
             if application.id == id {
-                return Some(&application);
+                return Some(application);
             }
         }
 

@@ -11,8 +11,8 @@
 
 ## System safety
 
-- Do not execute terminal commands or shell scripts.
-- Do not use PowerShell, CMD, Bash, or other shells.
+- Do not create, write to, modify, or run PowerShell scripts (.ps1).
+- Direct terminal commands for reading and searching project files (e.g. rg) are allowed.
 - Do not run builds, tests, or verification commands.
 - Do not install or update software or system dependencies.
 - Do not modify system settings or environment variables.

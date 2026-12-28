@@ -1,6 +1,8 @@
 mod application;
 mod inventory;
+mod storage;
 
+use std::env;
 use application::Application;
 use inventory::Inventory;
 
@@ -8,6 +10,16 @@ use crate::application::ApplicationUpdate;
 
 //#[allow(dead_code)]
 fn main() {
+    let arguments: Vec<String> = env::args().collect();
+
+    if let Some(path) = arguments.get(1) {
+        match storage::read_inventory_file(path) {
+            Ok(content) => println!("{}", content),
+            Err(error) => eprintln!("Could not read '{}': {}", path, error),
+        }
+        return;
+    }
+
     // Sep name ref
     let name = String::from("Firefox");
     //let copied_name = name.clone();
