@@ -7,6 +7,7 @@ pub struct Application {
     pub size_mb: u64,
 }
 
+#[allow(dead_code)]
 pub struct ApplicationUpdate {
     pub name: Option<String>,
     pub version: Option<String>,

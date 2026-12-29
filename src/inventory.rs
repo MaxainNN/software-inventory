@@ -12,8 +12,19 @@ impl Inventory {
         }
     }
 
-    pub fn add(&mut self, application: Application) {
+    pub fn add(&mut self, application: Application) -> Result<(), String> {
+        if application.name.trim().is_empty() {
+            return Err(String::from("Application name is empty"));
+        }
+        if application.version.trim().is_empty() {
+            return Err(String::from("Application version is empty"));
+        }
+        if self.find_by_id(application.id).is_some() {
+            return Err(format!("Duplicate ID {}", application.id));
+        }
+
         self.applications.push(application);
+        Ok(())
     }
 
     pub fn get_applications(&self) -> &[Application] {
@@ -30,6 +41,7 @@ impl Inventory {
         return None;
     }
 
+    #[allow(dead_code)]
     pub fn find_by_id_mut(&mut self, id: u64) -> Option<&mut Application> {
         for application in &mut self.applications {
             if application.id == id {
@@ -41,7 +53,8 @@ impl Inventory {
     }
 
     // Update fields
-    pub fn update(&mut self, id:u64, update: ApplicationUpdate) -> bool {
+    #[allow(dead_code)]
+    pub fn update(&mut self, id: u64, update: ApplicationUpdate) -> bool {
         match self.find_by_id_mut(id) {
             Some(application) => {
                 if let Some(name) = update.name {
