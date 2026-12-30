@@ -52,6 +52,18 @@ impl Inventory {
         return None;
     }
 
+    #[allow(dead_code)]
+    pub fn remove_by_id(&mut self, id: u64) -> Option<Application> {
+        for index in 0..self.applications.len() {
+            if self.applications[index].id == id {
+                let removed_application = self.applications.remove(index);
+                return Some(removed_application);
+            }
+        }
+
+        return None;
+    }
+
     // Update fields
     #[allow(dead_code)]
     pub fn update(&mut self, id: u64, update: ApplicationUpdate) -> bool {

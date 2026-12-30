@@ -6,7 +6,7 @@
 - Explain unfamiliar Rust syntax using Java analogies.
 - Introduce new language concepts gradually.
 - Do not introduce advanced abstractions prematurely.
-- Keep the README cheat sheet up to date.
+- Update LOGIC.md in Russian when adding or changing functionality. Explain the current behavior with small examples and distinguish active code from methods not yet called. Leave README.md to the user.
 - Implement functionality in small, understandable steps.
 
 ## System safety
