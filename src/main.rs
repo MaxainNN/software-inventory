@@ -1,6 +1,7 @@
 mod application;
 mod inventory;
 mod storage;
+mod cli;
 
 use std::env;
 use inventory::Inventory;
@@ -50,4 +51,6 @@ fn main() {
         println!("Category: {}", application.category);
         println!("Size: {} MB", application.size_mb);
     }
+
+    cli::run(&inventory);
 }
